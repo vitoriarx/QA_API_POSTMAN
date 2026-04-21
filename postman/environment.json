@@ -1,0 +1,22 @@
+{
+	"id": "2c2ba33b-58a4-454d-a420-8334e6ac3935",
+	"name": "QA Environment",
+	"values": [
+		{
+			"key": "base_url",
+			"value": "https://reqres.in/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-04-21T23:43:15.469Z",
+	"_postman_exported_using": "Postman/12.7.2"
+}
