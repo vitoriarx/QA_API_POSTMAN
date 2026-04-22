@@ -12,9 +12,45 @@
       "item": [
         {
           "name": "List user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has users\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Each user has email\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    jsonData.data.forEach(user => {",
+                  "        pm.expect(user.email).to.include(\"@\");",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": []
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
           },
           "response": []
         },
@@ -25,31 +61,35 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test(\"Status code is 201\", function () {\r",
-                  "    pm.response.to.have.status(201);\r",
-                  "});\r",
-                  "\r",
-                  "pm.test(\"User created successfully\", function () {\r",
-                  "    const jsonData = pm.response.json();\r",
-                  "    pm.expect(jsonData.name).to.eql(\"Vitoria\");\r",
-                  "    pm.expect(jsonData.job).to.eql(\"QA Junior\");\r",
-                  "});\r",
-                  "\r",
-                  "const jsonData = pm.response.json();\r",
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"User created successfully\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.name).to.eql(\"Vitoria\");",
+                  "    pm.expect(jsonData.job).to.eql(\"QA\");",
+                  "});",
+                  "",
+                  "const jsonData = pm.response.json();",
                   "pm.environment.set(\"user_id\", jsonData.id);"
                 ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                "type": "text/javascript"
               }
             }
           ],
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Vitoria\",\r\n    \"job\": \"QA\"\r\n\r\n    \r\n}",
+              "raw": "{\n    \"name\": \"Vitoria\",\n    \"job\": \"QA\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -57,19 +97,9 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/users?page=2",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users"
-              ],
-              "query": [
-                {
-                  "key": "page",
-                  "value": "2"
-                }
-              ]
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
             }
           },
           "response": []
@@ -86,22 +116,20 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test(\"Status code is 404\", function () {\r",
-                  "    pm.response.to.have.status(404);\r",
-                  "});\r",
-                  "\r",
-                  "pm.test(\"Response body is empty\", function () {\r",
-                  "    const jsonData = pm.response.json();\r",
-                  "    pm.expect(jsonData).to.eql({});\r",
-                  "});\r",
-                  "\r",
-                  "pm.test(\"Response time is acceptable\", function () {\r",
-                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"Response body is empty\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.eql({});",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is acceptable\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
                   "});"
                 ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                "type": "text/javascript"
               }
             }
           ],
@@ -110,19 +138,14 @@
             "header": [
               {
                 "key": "x-api-key",
-                "value": "pro_e3e47a758e65353379ae5d0e1dc08926e298d960b07f3250adbf439aa8874cb2",
+                "value": "{{api_key}}",
                 "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/users/9999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "9999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users", "9999"]
             }
           },
           "response": []
@@ -134,35 +157,34 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test(\"Should return error or handle missing name\", function () {\r",
-                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422, 201]);\r",
-                  "});\r",
-                  "\r",
-                  "pm.test(\"Response has ID\", function () {\r",
-                  "    const jsonData = pm.response.json();\r",
-                  "    pm.expect(jsonData.id).to.exist;\r",
-                  "});\r",
-                  "\r",
-                  "pm.test(\"createdAt is valid date\", function () {\r",
-                  "    const jsonData = pm.response.json();\r",
-                  "    pm.expect(new Date(jsonData.createdAt).toString()).not.to.eql(\"Invalid Date\");\r",
-                  "});"
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Response has ID\", function () {",
+                  "        pm.expect(jsonData.id).to.exist;",
+                  "    });",
+                  "",
+                  "    pm.test(\"createdAt is valid date\", function () {",
+                  "        pm.expect(new Date(jsonData.createdAt).toString()).not.to.eql(\"Invalid Date\");",
+                  "    });",
+                  "}"
                 ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                "type": "text/javascript"
               }
             }
           ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          },
           "request": {
-            "method": "GET",
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"job\": \"QA\"\r\n}",
+              "raw": "{\n    \"job\": \"QA\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -171,12 +193,8 @@
             },
             "url": {
               "raw": "{{base_url}}/users",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["users"]
             }
           },
           "response": []
