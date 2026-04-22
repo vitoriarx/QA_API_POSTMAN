@@ -2,7 +2,7 @@
 
 ## Sobre o projeto
 
-Este projeto demonstra a execução de testes de API utilizando o Postman, com foco em validação funcional, testes negativos e automação básica.
+Este projeto demonstra a execução de testes de API utilizando o Postman, com foco em validação funcional e testes negativos.
 
 ---
 
